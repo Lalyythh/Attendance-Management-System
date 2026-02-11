@@ -1,0 +1,221 @@
+{
+  "accounts": [
+    {
+      "id": 1,
+      "name": "Admin One",
+      "email": "admin@school.com",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "name": "Lalith Kishore",
+      "email": "lalith@gmail.com",
+      "password": "Lalith@123",
+      "role": "student",
+      "id": 4
+    },
+    {
+      "name": "Stephan",
+      "email": "stephan@gmail.com",
+      "password": "Stephan@123",
+      "role": "staff",
+      "id": 5
+    },
+    {
+      "name": "Saran S",
+      "email": "saran@gmail.com",
+      "password": "Saran@123",
+      "role": "student",
+      "id": 6
+    },
+    {
+      "name": "Nickson",
+      "email": "nickson@gmail.com",
+      "password": "Nickson@123",
+      "role": "staff",
+      "id": 7
+    },
+    {
+      "name": "Girish Kumar",
+      "email": "girish@gmail.com",
+      "password": "Girish@123",
+      "role": "student",
+      "id": 8
+    },
+    {
+      "name": "Shankar",
+      "email": "shankar@gmail.com",
+      "password": "Shankar@123",
+      "role": "student",
+      "id": 9
+    },
+    {
+      "name": "Balaji",
+      "email": "balaji@gmail.com",
+      "password": "Balaji@123",
+      "role": "student",
+      "id": 10
+    }
+  ],
+  "students": [
+    {
+      "id": 1,
+      "accountId": 4,
+      "studentId": "17",
+      "department": "Computer Science",
+      "year": "2025",
+      "status": "Active"
+    },
+    {
+      "accountId": 6,
+      "studentId": "21",
+      "department": "ECE",
+      "year": "2025",
+      "status": "Active",
+      "id": 2
+    },
+    {
+      "accountId": 8,
+      "studentId": "18",
+      "department": "Training",
+      "year": "2025",
+      "status": "Active",
+      "id": 3
+    },
+    {
+      "accountId": 9,
+      "studentId": "20",
+      "department": "Training",
+      "year": "2025",
+      "status": "Active",
+      "id": 4
+    },
+    {
+      "accountId": 10,
+      "studentId": "23",
+      "department": "Training",
+      "year": "2025",
+      "status": "Active",
+      "id": 5
+    }
+  ],
+  "staff": [
+    {
+      "accountId": 5,
+      "title": "Manager",
+      "department": "Learning and Development",
+      "status": "Active",
+      "id": 2
+    },
+    {
+      "accountId": 7,
+      "title": "Manager",
+      "department": "Delivery Head",
+      "status": "Active",
+      "id": 3
+    }
+  ],
+  "attendance": [
+    {
+      "date": "2026-02-12",
+      "status": "Present",
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "notes": "Day one",
+      "studentId": 1,
+      "id": 1
+    },
+    {
+      "date": "2026-02-13",
+      "status": "Present",
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "notes": "Day one for me",
+      "studentId": 2,
+      "id": 2
+    },
+    {
+      "date": "2026-02-14",
+      "status": "Late",
+      "checkIn": "12:00",
+      "checkOut": "15:30",
+      "notes": "Doctor visit",
+      "studentId": 2,
+      "id": 3
+    },
+    {
+      "date": "2026-02-11",
+      "status": "Present",
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "notes": "",
+      "studentId": 2,
+      "id": 4
+    },
+    {
+      "date": "2026-02-12",
+      "status": "Present",
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "notes": "day 1",
+      "studentId": 3,
+      "id": 6
+    },
+    {
+      "date": "2026-02-11",
+      "studentId": 1,
+      "checkIn": "00:51",
+      "checkOut": "00:51",
+      "status": "Present",
+      "notes": "",
+      "id": 7
+    },
+    {
+      "date": "2026-02-11",
+      "studentId": 4,
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "status": "Present",
+      "notes": "",
+      "id": 8
+    },
+    {
+      "date": "2026-02-11",
+      "studentId": 5,
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "status": "Present",
+      "notes": "",
+      "id": 9
+    }
+  ],
+  "leaves": [
+    {
+      "from": "2026-02-13",
+      "to": "2026-02-13",
+      "reason": "Marriage",
+      "studentId": 1,
+      "status": "Approved",
+      "reviewedBy": 5,
+      "id": 1
+    },
+    {
+      "from": "2026-02-13",
+      "to": "2026-02-13",
+      "reason": "Wedding",
+      "studentId": 2,
+      "status": "Rejected",
+      "reviewedBy": 5,
+      "id": 2
+    },
+    {
+      "from": "2026-02-14",
+      "to": "2026-02-14",
+      "reason": "Valentines day celebration",
+      "studentId": 3,
+      "status": "Approved",
+      "reviewedBy": 7,
+      "id": 3
+    }
+  ]
+}
