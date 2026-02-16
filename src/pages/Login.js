@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-
+import { useAuth } from '../context/AuthContext';import { validateEmail } from '../services/validation';
 const roleLabels = {
   student: 'Student',
   staff: 'Staff / Teacher',
@@ -18,11 +17,29 @@ const Login = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
+
+    // Validate email
+    if (!form.email || form.email.trim().length === 0) {
+      setError('Please enter your email address');
+      return;
+    }
+
+    if (!validateEmail(form.email)) {
+      setError('Please enter a valid email address');
+      return;
+    }
+
+    // Validate password
+    if (!form.password || form.password.length === 0) {
+      setError('Please enter your password');
+      return;
+    }
+
     try {
-      await login({ ...form, role });
+      await login({ email: form.email.trim().toLowerCase(), password: form.password, role });
       navigate(`/${role}`);
     } catch (err) {
-      setError('Invalid credentials.');
+      setError('Invalid email or password. Please check and try again.');
     }
   };
 
@@ -60,11 +77,6 @@ const Login = () => {
             New here? <Link to={`/signup/${role}`}>Create an account</Link>
           </p>
         )}
-        <div className="auth-links">
-          <Link to="/login/student">Student login</Link>
-          <Link to="/login/staff">Staff login</Link>
-          <Link to="/login/admin">Admin login</Link>
-        </div>
       </div>
     </div>
   );

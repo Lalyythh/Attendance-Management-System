@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { apiPost } from '../services/api';
+import { apiPost, apiGet } from '../services/api';
+import {
+  validateEmail,
+  validatePassword,
+  validateName,
+  validateStudentId,
+  validateYear,
+  validateTitle
+} from '../services/validation';
 
 const roleLabels = {
   student: 'Student',
@@ -15,7 +23,6 @@ const Signup = () => {
     name: '',
     email: '',
     password: '',
-    department: '',
     studentId: '',
     year: '',
     title: ''
@@ -38,10 +45,61 @@ const Signup = () => {
   const handleSubmit = async (event) => {
     event.preventDefault();
     setError('');
+
+    // Validate name
+    const nameValidation = validateName(form.name);
+    if (!nameValidation.valid) {
+      setError(nameValidation.error);
+      return;
+    }
+
+    // Validate email format
+    if (!validateEmail(form.email)) {
+      setError('Please enter a valid email address');
+      return;
+    }
+
+    // Validate password
+    const passwordValidation = validatePassword(form.password);
+    if (!passwordValidation.valid) {
+      setError(passwordValidation.error);
+      return;
+    }
+
+    // Role-specific validations
+    if (role === 'student') {
+      const studentIdValidation = validateStudentId(form.studentId);
+      if (!studentIdValidation.valid) {
+        setError(studentIdValidation.error);
+        return;
+      }
+
+      const yearValidation = validateYear(form.year);
+      if (!yearValidation.valid) {
+        setError(yearValidation.error);
+        return;
+      }
+    }
+
+    if (role === 'staff') {
+      const titleValidation = validateTitle(form.title);
+      if (!titleValidation.valid) {
+        setError(titleValidation.error);
+        return;
+      }
+    }
+
     try {
+      // Check if email already exists
+      const existingAccounts = await apiGet(`/accounts?email=${encodeURIComponent(form.email)}`);
+      if (existingAccounts.length > 0) {
+        setError('This email is already registered. Please login or use a different email.');
+        return;
+      }
+
       const account = await apiPost('/accounts', {
-        name: form.name,
-        email: form.email,
+        name: form.name.trim(),
+        email: form.email.trim().toLowerCase(),
         password: form.password,
         role
       });
@@ -49,9 +107,8 @@ const Signup = () => {
       if (role === 'student') {
         await apiPost('/students', {
           accountId: account.id,
-          studentId: form.studentId,
-          department: form.department,
-          year: form.year,
+          studentId: form.studentId.trim(),
+          year: form.year.trim(),
           status: 'Active'
         });
       }
@@ -59,15 +116,18 @@ const Signup = () => {
       if (role === 'staff') {
         await apiPost('/staff', {
           accountId: account.id,
-          title: form.title,
-          department: form.department,
+          title: form.title.trim(),
           status: 'Active'
         });
       }
 
       navigate(`/login/${role}`);
     } catch (err) {
-      setError('Unable to create account.');
+      if (err.message.includes('409') || err.message.includes('duplicate')) {
+        setError('This email is already registered. Please use a different email or login.');
+      } else {
+        setError('Unable to create account. Please try again.');
+      }
     }
   };
 
@@ -102,15 +162,6 @@ const Signup = () => {
               type="password"
               value={form.password}
               onChange={(event) => setForm((prev) => ({ ...prev, password: event.target.value }))}
-              required
-            />
-          </label>
-          <label>
-            Department
-            <input
-              type="text"
-              value={form.department}
-              onChange={(event) => setForm((prev) => ({ ...prev, department: event.target.value }))}
               required
             />
           </label>

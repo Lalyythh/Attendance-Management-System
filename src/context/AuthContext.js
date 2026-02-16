@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { apiGet } from '../services/api';
+import { apiGet, apiPatch } from '../services/api';
 
 const AuthContext = createContext(null);
 
@@ -12,14 +12,30 @@ export const AuthProvider = ({ children }) => {
   });
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [isInitializing, setIsInitializing] = useState(true);
 
-  const persistUser = (user) => {
+  // Initialize authentication from localStorage on app load
+  useEffect(() => {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      try {
+        const user = JSON.parse(stored);
+        setCurrentUser(user);
+      } catch (err) {
+        localStorage.removeItem(STORAGE_KEY);
+        setCurrentUser(null);
+      }
+    }
+    setIsInitializing(false);
+  }, []);
+
+  const persistUser = useCallback((user) => {
     if (user) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
     } else {
       localStorage.removeItem(STORAGE_KEY);
     }
-  };
+  }, []);
 
   const loadProfile = useCallback(async (user) => {
     if (!user) {
@@ -58,6 +74,15 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const updateAccount = async (changes) => {
+    if (!currentUser) return null;
+    const updated = await apiPatch(`/accounts/${currentUser.id}`, changes);
+    setCurrentUser(updated);
+    persistUser(updated);
+    await loadProfile(updated);
+    return updated;
+  };
+
   const logout = () => {
     setCurrentUser(null);
     setProfile(null);
@@ -71,8 +96,17 @@ export const AuthProvider = ({ children }) => {
   }, [currentUser, loadProfile]);
 
   const value = useMemo(
-    () => ({ currentUser, profile, loading, login, logout, refreshProfile: loadProfile }),
-    [currentUser, profile, loading, loadProfile]
+    () => ({
+      currentUser,
+      profile,
+      loading,
+      isInitializing,
+      login,
+      logout,
+      refreshProfile: loadProfile,
+      updateAccount
+    }),
+    [currentUser, profile, loading, isInitializing, loadProfile]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

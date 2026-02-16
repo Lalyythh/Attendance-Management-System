@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
-const AppLayout = ({ title, subtitle, navItems, children }) => {
+const AppLayout = ({ title, subtitle, navItems, sections, activeSection, onSectionChange, onEditProfile, children }) => {
   const { currentUser, logout } = useAuth();
 
   return (
@@ -12,11 +12,26 @@ const AppLayout = ({ title, subtitle, navItems, children }) => {
           <span className="brand-subtitle">{subtitle}</span>
         </div>
         <nav className="nav">
-          {navItems.map((item) => (
+          {navItems && navItems.map((item) => (
             <Link key={item.path} to={item.path} className="nav-item link">
               {item.label}
             </Link>
           ))}
+          {sections && sections.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              className={`nav-item ${activeSection === section.id ? 'active' : ''}`}
+              onClick={() => onSectionChange(section.id)}
+            >
+              {section.label}
+            </button>
+          ))}
+          {onEditProfile && (
+            <button type="button" className="nav-item" onClick={onEditProfile}>
+              Edit profile
+            </button>
+          )}
         </nav>
         <div className="sidebar-foot">
           <p className="foot-title">Signed in as</p>

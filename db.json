@@ -22,7 +22,7 @@
       "id": 5
     },
     {
-      "name": "Saran S",
+      "name": "Saran Sivakumar",
       "email": "saran@gmail.com",
       "password": "Saran@123",
       "role": "student",
@@ -55,6 +55,20 @@
       "password": "Balaji@123",
       "role": "student",
       "id": 10
+    },
+    {
+      "name": "Raghul",
+      "email": "raghul@gmail.com",
+      "password": "Raghul@123",
+      "role": "staff",
+      "id": 11
+    },
+    {
+      "name": "Anto Rajool",
+      "email": "anto@gmail.com",
+      "password": "Anto@123",
+      "role": "student",
+      "id": 12
     }
   ],
   "students": [
@@ -62,57 +76,63 @@
       "id": 1,
       "accountId": 4,
       "studentId": "17",
-      "department": "Computer Science",
-      "year": "2025",
+      "year": "2026",
       "status": "Active"
     },
     {
+      "id": 2,
       "accountId": 6,
       "studentId": "21",
-      "department": "ECE",
-      "year": "2025",
-      "status": "Active",
-      "id": 2
+      "year": "2026",
+      "status": "Active"
     },
     {
+      "id": 3,
       "accountId": 8,
       "studentId": "18",
-      "department": "Training",
-      "year": "2025",
-      "status": "Active",
-      "id": 3
+      "year": "2026",
+      "status": "Active"
     },
     {
+      "id": 4,
       "accountId": 9,
       "studentId": "20",
-      "department": "Training",
-      "year": "2025",
-      "status": "Active",
-      "id": 4
+      "year": "2026",
+      "status": "Active"
     },
     {
+      "id": 5,
       "accountId": 10,
       "studentId": "23",
-      "department": "Training",
-      "year": "2025",
+      "year": "2026",
+      "status": "Active"
+    },
+    {
+      "accountId": 12,
+      "studentId": "27",
+      "year": "2026",
       "status": "Active",
-      "id": 5
+      "id": 6
     }
   ],
   "staff": [
     {
       "accountId": 5,
       "title": "Manager",
-      "department": "Learning and Development",
       "status": "Active",
       "id": 2
     },
     {
       "accountId": 7,
       "title": "Manager",
-      "department": "Delivery Head",
       "status": "Active",
       "id": 3
+    },
+    {
+      "accountId": 11,
+      "title": "Manager",
+      "status": "Active",
+      "id": 4
     }
   ],
   "attendance": [
@@ -187,6 +207,60 @@
       "status": "Present",
       "notes": "",
       "id": 9
+    },
+    {
+      "date": "2026-02-16",
+      "studentId": 1,
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "status": "Present",
+      "notes": "",
+      "id": 10
+    },
+    {
+      "date": "2026-02-16",
+      "studentId": 2,
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "status": "Present",
+      "notes": "",
+      "id": 11
+    },
+    {
+      "date": "2026-02-16",
+      "studentId": 3,
+      "checkIn": "23:18",
+      "checkOut": "23:19",
+      "status": "Present",
+      "notes": "",
+      "id": 12
+    },
+    {
+      "date": "2026-02-16",
+      "studentId": 4,
+      "checkIn": "23:33",
+      "checkOut": "23:33",
+      "status": "Present",
+      "notes": "",
+      "id": 13
+    },
+    {
+      "date": "2026-02-16",
+      "studentId": 6,
+      "checkIn": "00:46",
+      "checkOut": "00:46",
+      "status": "Present",
+      "notes": "",
+      "id": 14
+    },
+    {
+      "date": "2026-02-16",
+      "studentId": 5,
+      "checkIn": "01:32",
+      "checkOut": "01:32",
+      "status": "Present",
+      "notes": "",
+      "id": 15
     }
   ],
   "leaves": [
@@ -194,6 +268,7 @@
       "from": "2026-02-13",
       "to": "2026-02-13",
       "reason": "Marriage",
+      "leaveType": "Casual Leave",
       "studentId": 1,
       "status": "Approved",
       "reviewedBy": 5,
@@ -203,6 +278,7 @@
       "from": "2026-02-13",
       "to": "2026-02-13",
       "reason": "Wedding",
+      "leaveType": "Sick Leave",
       "studentId": 2,
       "status": "Rejected",
       "reviewedBy": 5,
@@ -212,9 +288,79 @@
       "from": "2026-02-14",
       "to": "2026-02-14",
       "reason": "Valentines day celebration",
+      "leaveType": "OD",
       "studentId": 3,
       "status": "Approved",
       "reviewedBy": 7,
+      "id": 3
+    },
+    {
+      "from": "2026-02-18",
+      "to": "2026-02-18",
+      "reason": "Picnic",
+      "leaveType": "Casual Leave",
+      "studentId": 4,
+      "status": "Rejected",
+      "reviewedBy": 7,
+      "id": 4
+    },
+    {
+      "from": "2026-02-18",
+      "to": "2026-02-18",
+      "reason": "Fever",
+      "leaveType": "Sick Leave",
+      "staffId": 3,
+      "status": "Approved",
+      "reviewedBy": null,
+      "id": 5
+    },
+    {
+      "from": "2026-02-20",
+      "to": "2026-02-20",
+      "reason": "Interview",
+      "leaveType": "Casual Leave",
+      "studentId": 6,
+      "status": "Approved",
+      "reviewedBy": 5,
+      "id": 6
+    },
+    {
+      "from": "2026-02-24",
+      "to": "2026-02-24",
+      "reason": "Birthday",
+      "leaveType": "Casual Leave",
+      "studentId": 2,
+      "status": "Approved",
+      "reviewedBy": 5,
+      "id": 7
+    }
+  ],
+  "staffAttendance": [
+    {
+      "date": "2026-02-16",
+      "staffId": 2,
+      "checkIn": "09:05",
+      "checkOut": "15:20",
+      "status": "Present",
+      "notes": "",
+      "id": 1
+    },
+    {
+      "date": "2026-02-16",
+      "staffId": 3,
+      "checkIn": "09:00",
+      "checkOut": "15:30",
+      "status": "Present",
+      "notes": "",
+      "id": 2
+    },
+    {
+      "date": "2026-02-16",
+      "staffId": 4,
+      "checkIn": "23:44",
+      "checkOut": "23:45",
+      "status": "Present",
+      "notes": "",
       "id": 3
     }
   ]
